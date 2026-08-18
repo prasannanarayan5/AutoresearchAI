@@ -21,12 +21,13 @@ import {
   Clock3,
   MoreHorizontal,
 } from "lucide-react";
-
 import "./App.css";
+import NewResearch from "./pages/newResearch";
 
 function App() {
   const [activeMenu, setActiveMenu] = useState("Dashboard");
   const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState("dashboard");
 
   const menuItems = [
     {
@@ -107,6 +108,22 @@ function App() {
       date: "3 days ago",
     },
   ];
+
+  if (currentPage === "new-research") {
+  return (
+    <NewResearch
+      onBack={() => setCurrentPage("dashboard")}
+      onStart={(config) => {
+        console.log("Starting AutoResearch:", config);
+
+        alert(
+          "Research started!\n\nTopic: " +
+          config.topic
+        );
+      }}
+    />
+  );
+}
 
   return (
     <div className="app">
@@ -247,11 +264,12 @@ function App() {
               />
 
             </div>
-
-            <button className="create-button">
-              <Plus size={16} />
-              New Research
-            </button>
+        <button className="create-button"
+  onClick={() => setCurrentPage("new-research")}
+>
+  <Plus size={16} />
+  New Research
+</button>
 
           </div>
 
@@ -428,13 +446,9 @@ function App() {
                   </div>
 
                 ))}
-
               </div>
-
             </div>
-
           </section>
-
 
           {/* ================= RIGHT PANEL ================= */}
 
